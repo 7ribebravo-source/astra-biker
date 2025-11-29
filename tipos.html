@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tipos de Motocicletas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Playfair Display', serif;
+            background: #ffffff;
+            color: #333333;
+            line-height: 1.8;
+        }
+        /* ----------- ANIMACIONES ----------- */
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        /* ----------- HERO ----------- */
+        
+        .hero {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            text-align: center;
+            padding: 100px 20px;
+            min-height: 50vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-bottom: 1px solid #007bff;
+            animation: fadeIn 2s ease-in-out;
+        }
+        
+        .hero h1 {
+            font-size: clamp(3rem, 6vw, 5rem);
+            font-weight: 400;
+            color: #212529;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            color: #6c757d;
+            font-weight: 300;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        /* ----------- CONTENEDOR ----------- */
+        
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 80px 30px;
+        }
+        
+        .section {
+            margin-bottom: 100px;
+            background: #ffffff;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 50px;
+            box-shadow: 0 2px 10px rgba(0, 123, 255, 0.1);
+            transition: box-shadow 0.3s ease;
+            animation: fadeIn 1.5s ease-in-out;
+            animation-fill-mode: both;
+        }
+        
+        .section:nth-child(1) {
+            animation-delay: 0.5s;
+        }
+        
+        .section:nth-child(2) {
+            animation-delay: 1s;
+        }
+        
+        .section:nth-child(3) {
+            animation-delay: 1.5s;
+        }
+        
+        .section:nth-child(4) {
+            animation-delay: 2s;
+        }
+        
+        .section:hover {
+            box-shadow: 0 5px 20px rgba(0, 123, 255, 0.2);
+        }
+        
+        h2 {
+            font-size: 2rem;
+            font-weight: 400;
+            color: #212529;
+            margin-bottom: 30px;
+            text-align: center;
+            position: relative;
+        }
+        
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 2px;
+            background: #007bff;
+        }
+        
+        p {
+            font-size: 1.1rem;
+            color: #495057;
+            text-align: justify;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+        /* ----------- IMÁGENES ----------- */
+        
+        .gallery {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .gallery img {
+            width: 280px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 6px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 123, 255, 0.1);
+        }
+        
+        .gallery img:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 123, 255, 0.3);
+        }
+        /* ----------- BOTÓN VOLVER ----------- */
+        
+        .volver {
+            display: block;
+            margin: 60px auto;
+            padding: 15px 30px;
+            background: #ffffff;
+            color: #007bff;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 400;
+            border: 1px solid #007bff;
+            border-radius: 4px;
+            text-align: center;
+            transition: all 0.3s ease;
+            width: fit-content;
+            max-width: 90%;
+        }
+        
+        .volver:hover {
+            background: #007bff;
+            color: #ffffff;
+        }
+        /* ----------- BACK TO TOP ----------- */
+        
+        .back-to-top {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            width: 50px;
+            height: 50px;
+            background: #ffffff;
+            border: 1px solid #007bff;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0.8;
+        }
+        
+        .back-to-top:hover {
+            background: #007bff;
+            border-color: #007bff;
+            opacity: 1;
+        }
+        
+        .back-to-top::before {
+            content: '↑';
+            font-size: 1.2rem;
+            color: #007bff;
+            transition: color 0.3s ease;
+        }
+        
+        .back-to-top:hover::before {
+            color: #ffffff;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 50px 20px;
+            }
+            .hero {
+                padding: 80px 20px;
+            }
+            .hero h1 {
+                font-size: 3rem;
+            }
+            .section {
+                padding: 30px;
+                margin-bottom: 60px;
+            }
+            h2 {
+                font-size: 1.8rem;
+            }
+            .gallery {
+                flex-direction: column;
+                align-items: center;
+            }
+            .gallery img {
+                width: 100%;
+                max-width: 300px;
+            }
+            .volver {
+                padding: 12px 20px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})"></div>
+
+    <!-- HERO -->
+    <div class="hero">
+        <h1>Tipos de Motocicletas</h1>
+        <p>Diseño, potencia y versatilidad para cada estilo de conducción</p>
+    </div>
+
+    <div class="container">
+
+        <!-- DEPORTIVAS -->
+        <div class="section deportivas">
+            <h2>Motocicletas Deportivas</h2>
+            <p>
+                Diseñadas para la velocidad y el máximo rendimiento. Su postura de manejo es inclinada hacia adelante para mejorar la aerodinámica, cuentan con potentes motores y tecnología avanzada. Entre las más reconocidas se encuentran la Yamaha R1, la Ducati V4,
+                la Kawasaki Ninja H2R, la Honda CBR1000RR y la Kawasaki ZX-10R, todas conocidas por su precisión en pista y alto desempeño.
+            </p>
+            <div class="gallery">
+                <img src="imagenes/H2R.jpg" alt="Kawasaki">
+                <img src="imagenes/ducatiV4.jpg" alt="ducatiV4">
+            </div>
+        </div>
+
+        <!-- TODO TERRENO -->
+        <div class="section todoterreno">
+            <h2>Motocicletas Todo Terreno</h2>
+            <p>
+                Estas motos están hechas para caminos irregulares: tierra, arena, fango o piedras. Se dividen en Enduro, Motocross y Doble Propósito. Ofrecen suspensiones largas, chasis livianos y llantas con tacos. Modelos clásicos incluyen la Honda CRF250, Yamaha WR450F
+                y las KTM EXC.
+            </p>
+            <div class="gallery">
+                <img src="imagenes/Honda CRF 250 R.jpg" alt="Motocicleta todo terreno Honda CRF250">
+                <img src="imagenes/Yamaha WR450F.jpg" alt="Motocicleta enduro Yamaha WR450F">
+            </div>
+        </div>
+
+        <!-- CUATRIMOTOS -->
+        <div class="section atv">
+            <h2>Cuatrimotos (ATV)</h2>
+            <p>
+                Las cuatrimotos son ideales para terrenos difíciles y actividades recreativas o de trabajo. Poseen cuatro ruedas que brindan mayor estabilidad y tracción, siendo utilizadas en agricultura, turismo y deportes extremos. Ejemplos populares incluyen la Honda
+                TRX, Yamaha Raptor 700 y Can-Am Renegade.
+            </p>
+            <div class="gallery">
+                <img src="imagenes/hondaTRX.jpg" alt="Cuatrimoto Honda TRX en terreno agreste">
+                <img src="imagenes/Yamaha Raptor700.jpg" alt="Cuatrimoto Yamaha Raptor 700">
+            </div>
+        </div>
+
+        <!-- MEDIA-BAJA CILINDRADA -->
+        <div class="section mediacilindrada">
+            <h2>Motocicletas de baja-media Cilindrada</h2>
+            <p>
+                Van entre 150cc y 400cc, ideales para uso diario y viajes de media distancia. Ofrecen buen equilibrio entre consumo, potencia y estabilidad. Destacan modelos como la Pulsar NS200,Yamaha R15, Yamaha R3 y Honda CB300R.
+            </p>
+            <div class="gallery">
+                <img src="imagenes/honda 300.jpg" alt="Motocicleta media cilindrada Pulsar NS200">
+                <img src="imagenes/Yamaha R15 v3.jpeg" alt="Motocicleta media cilindrada Yamaha R3">
+            </div>
+        </div>
+
+        <!-- MEDIA CILINDRADA -->
+        <div class="section mediacilindrada">
+            <h2>Motocicletas de media Cilindrada</h2>
+            <p>
+                Las motocicletas de Supersport de Media Cilindrada (alrededor de 600cc) están diseñadas para la máxima velocidad y el rendimiento en pista. Utilizan motores de altas revoluciones y chasis ligeros para una conducción radical y deportiva. Destacan modelos
+                icónicos como la Yamaha YZF-R6, la Kawasaki Ninja ZX-6R y la Honda CBR600RR.
+            </p>
+            <div class="gallery">
+                <img src="imagenes/KAWASAKI ZX6R.jpg" alt="Motocicleta media cilindrada Pulsar NS200">
+                <img src="imagenes/YAMAHA R6.jpg" alt="Motocicleta media cilindrada Yamaha R3">
+            </div>
+        </div>
+
+    </div>
+
+    <!-- BOTÓN VOLVER -->
+    <a href="index.html" class="volver">← Volver a la página principal</a>
+</body>
+
+</html>

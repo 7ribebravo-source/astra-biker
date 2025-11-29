@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Astra Biker</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(to bottom, #f5f5f5 0%, #e8e8e8 100%);
+            color: #000000;
+            line-height: 1.6;
+        }
+        /* ENCABEZADO */
+        
+        header {
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+            padding: 50px 20px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 123, 255, 0.4);
+            border-bottom: 3px solid #007bff;
+        }
+        
+        header h1 {
+            font-size: clamp(40px, 7vw, 58px);
+            margin: 0;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            text-shadow: 0 0 20px rgba(0, 123, 255, 0.6);
+            animation: glowPulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes glowPulse {
+            0%,
+            100% {
+                text-shadow: 0 0 20px rgba(0, 123, 255, 0.6), 0 0 30px rgba(0, 123, 255, 0.4);
+            }
+            50% {
+                text-shadow: 0 0 30px rgba(0, 123, 255, 0.9), 0 0 50px rgba(0, 123, 255, 0.6);
+            }
+        }
+        /* NAVEGACIÓN */
+        
+        nav {
+            background: #000000;
+            padding: 0;
+            text-align: center;
+            box-shadow: 0 2px 15px rgba(0, 123, 255, 0.4);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid #007bff;
+        }
+        
+        nav a {
+            display: inline-block;
+            padding: 18px 25px;
+            text-decoration: none;
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 3px;
+            background: #007bff;
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+            box-shadow: 0 0 10px #007bff;
+        }
+        
+        nav a:hover {
+            color: #007bff;
+            text-shadow: 0 0 10px rgba(0, 123, 255, 0.5);
+        }
+        
+        nav a:hover::after {
+            width: 80%;
+        }
+        /* SECCIÓN DE IMAGEN PRINCIPAL */
+        
+        .intro {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+        
+        .intro img {
+            width: 100%;
+            max-height: 500px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 123, 255, 0.4);
+            margin-bottom: 30px;
+            border: 2px solid #007bff;
+            animation: fadeIn 1.2s ease-out, borderGlow 3s ease-in-out infinite;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        @keyframes borderGlow {
+            0%,
+            100% {
+                box-shadow: 0 10px 40px rgba(0, 123, 255, 0.4), 0 0 20px rgba(0, 123, 255, 0.3);
+            }
+            50% {
+                box-shadow: 0 10px 40px rgba(0, 123, 255, 0.6), 0 0 30px rgba(0, 123, 255, 0.5);
+            }
+        }
+        
+        .intro p {
+            font-size: 20px;
+            line-height: 1.8;
+            color: #000000;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        /* CONTENEDOR */
+        
+        .contenido {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+        
+        .contenido h2 {
+            font-size: clamp(32px, 5vw, 42px);
+            margin-bottom: 30px;
+            color: #007bff;
+            font-weight: 700;
+            text-align: center;
+            position: relative;
+            padding-bottom: 15px;
+            text-shadow: 0 0 15px rgba(0, 123, 255, 0.5);
+            animation: slideInFromLeft 0.8s ease-out;
+        }
+        
+        @keyframes slideInFromLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .contenido h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, #007bff, transparent);
+            box-shadow: 0 0 10px #007bff;
+        }
+        
+        .contenido h3 {
+            font-size: clamp(24px, 4vw, 32px);
+            margin-top: 50px;
+            margin-bottom: 20px;
+            color: #007bff;
+            font-weight: 600;
+            padding-left: 20px;
+            border-left: 5px solid #007bff;
+            text-shadow: 0 0 10px rgba(0, 123, 255, 0.4);
+            animation: slideInFromRight 0.8s ease-out;
+        }
+        
+        @keyframes slideInFromRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .contenido p {
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            color: #000000;
+            text-align: justify;
+        }
+        
+        .contenido p strong {
+            color: #0056b3;
+            font-weight: 700;
+            text-shadow: 0 0 5px rgba(0, 86, 179, 0.3);
+        }
+        /* HISTORIA MOTOCICLETA */
+        
+        .historia-moto {
+            margin: 50px 0;
+            padding: 40px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 123, 255, 0.3);
+            border: 2px solid #007bff;
+            animation: fadeInScale 1s ease-out;
+        }
+        
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        .historia-content h3 {
+            text-align: center;
+            margin: 0 0 30px 0;
+            padding: 0;
+            border: none;
+        }
+        
+        .historia-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .historia-img img,
+        .inventores-img img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 123, 255, 0.3);
+            transition: transform 0.3s ease;
+            border: 2px solid #007bff;
+        }
+        
+        .historia-img img:hover,
+        .inventores-img img:hover {
+            transform: scale(1.05) rotate(1deg);
+            box-shadow: 0 8px 25px rgba(0, 123, 255, 0.5);
+        }
+        
+        .historia-texto p {
+            margin: 0;
+            font-size: 17px;
+            line-height: 1.8;
+            text-align: justify;
+            color: #000000;
+        }
+        
+        .inventores-img {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .inventores-img img {
+            max-width: 600px;
+        }
+        /* GALERÍAS DE IMÁGENES */
+        
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 30px 0 50px 0;
+        }
+        
+        .image-gallery img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 123, 255, 0.3);
+            transition: all 0.3s ease;
+            border: 2px solid #007bff;
+        }
+        
+        .image-gallery img:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(0, 123, 255, 0.6);
+            border-color: #007bff;
+        }
+        /* LÍNEA DE TIEMPO */
+        
+        .timeline-section {
+            margin-top: 60px;
+            padding: 50px 40px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 123, 255, 0.3);
+            border: 2px solid #007bff;
+            animation: fadeInScale 1s ease-out;
+        }
+        
+        .timeline-section h3 {
+            text-align: center;
+            margin: 0 0 40px 0;
+            padding: 0;
+            border: none;
+        }
+        
+        .timeline {
+            list-style: none;
+            padding: 0;
+            position: relative;
+            margin-top: 30px;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(to bottom, #007bff, #0056b3);
+            border-radius: 2px;
+            box-shadow: 0 0 10px rgba(0, 123, 255, 0.5);
+        }
+        
+        .timeline li {
+            padding-left: 40px;
+            margin-bottom: 30px;
+            position: relative;
+            font-size: 17px;
+            line-height: 1.7;
+            color: #000000;
+            animation: slideInTimeline 0.6s ease-out;
+            animation-fill-mode: both;
+        }
+        
+        .timeline li:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+        
+        .timeline li:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+        
+        .timeline li:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+        
+        .timeline li:nth-child(4) {
+            animation-delay: 0.4s;
+        }
+        
+        .timeline li:nth-child(5) {
+            animation-delay: 0.5s;
+        }
+        
+        .timeline li:nth-child(6) {
+            animation-delay: 0.6s;
+        }
+        
+        .timeline li:nth-child(7) {
+            animation-delay: 0.7s;
+        }
+        
+        .timeline li:nth-child(8) {
+            animation-delay: 0.8s;
+        }
+        
+        @keyframes slideInTimeline {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .timeline li::before {
+            content: '';
+            position: absolute;
+            left: -6px;
+            top: 5px;
+            width: 16px;
+            height: 16px;
+            background: #007bff;
+            border-radius: 50%;
+            border: 3px solid #fff;
+            box-shadow: 0 0 15px rgba(0, 123, 255, 0.8);
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%,
+            100% {
+                box-shadow: 0 0 15px rgba(0, 123, 255, 0.8);
+            }
+            50% {
+                box-shadow: 0 0 25px rgba(0, 123, 255, 1);
+            }
+        }
+        
+        .timeline li strong {
+            color: #0056b3;
+            font-size: 20px;
+            margin-right: 10px;
+            font-weight: 700;
+            text-shadow: 0 0 5px rgba(0, 86, 179, 0.3);
+        }
+        /* FOOTER */
+        
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+            color: white;
+            margin-top: 80px;
+            font-size: 16px;
+            letter-spacing: 1px;
+            border-top: 3px solid #007bff;
+            box-shadow: 0 -4px 15px rgba(0, 123, 255, 0.4);
+        }
+        /* RESPONSIVE */
+        
+        @media (max-width: 768px) {
+            nav a {
+                padding: 15px 15px;
+                font-size: 14px;
+            }
+            .historia-grid {
+                grid-template-columns: 1fr;
+            }
+            .inventores-img img {
+                max-width: 100%;
+            }
+            .timeline li {
+                font-size: 15px;
+            }
+            .intro img {
+                max-height: 300px;
+            }
+            .image-gallery {
+                grid-template-columns: 1fr;
+            }
+            .image-gallery img {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+    <header>
+        <h1>Astra Biker</h1>
+    </header>
+
+    <!-- MENÚ -->
+    <nav>
+        <a href="index.html">INICIO</a>
+        <a href="tipos.html">TIPOS</a>
+        <a href="Marcas.html">MARCAS RECONOCIDAS</a>
+    </nav>
+
+    <!-- IMAGEN PRINCIPAL -->
+    <section class="intro">
+        <img src="imagenes/FONDO H2R.jpg" alt="Motocicleta deportiva">
+        <p>
+            Bienvenido a Astra Biker, un espacio dedicado a la pasión por las motocicletas. Aquí encontrarás información sobre su origen, evolución, estilos y el impacto que han tenido en la cultura del transporte y la velocidad.
+        </p>
+    </section>
+
+    <!-- CONTENIDO -->
+    <section class="contenido">
+        <h2>Historia de las Motocicletas</h2>
+
+        <p>
+            La primera motocicleta de la historia fue creada en 1885 por
+            <strong>Gottlieb Daimler y Wilhelm Maybach</strong>. Su invento, conocido como
+            <em>Reitwagen</em>, marcó el inicio del motociclismo moderno.
+        </p>
+
+        <p>
+            A lo largo del siglo XX, las motocicletas evolucionaron rápidamente, dando lugar a marcas reconocidas internacionalmente como <strong>Harley-Davidson, Indian, BMW, Honda y Yamaha</strong>.
+        </p>
+
+        <p>
+            En la actualidad, la tecnología ha permitido la integración de sistemas como frenos ABS, motores más eficientes y modelos eléctricos que apuntan hacia el futuro del transporte.
+        </p>
+
+        <!-- HISTORIA DE LA PRIMERA MOTOCICLETA -->
+        <div class="historia-moto">
+            <div class="historia-content">
+                <h3>La Primera Motocicleta</h3>
+                <div class="historia-grid">
+                    <div class="historia-img">
+                        <img src="imagenes/primeramotocicleta.jpg" alt="Primera motocicleta Daimler Reitwagen">
+                    </div>
+                    <div class="historia-texto">
+                        <p>
+                            La primera motocicleta moderna fue inventada en 1885 por Gottlieb Daimler y Wilhelm Maybach en Alemania. Se llamaba Daimler Reitwagen y consistía en un marco de madera con un motor de gasolina de un cilindro montado en una bicicleta. Este prototipo marcó
+                            el inicio de la era de las motocicletas, evolucionando de las bicicletas con motores auxiliares.
+                        </p>
+                    </div>
+                </div>
+                <div class="inventores-img">
+                    <img src="imagenes/INVENTORES.jpg" alt="Inventores Gottlieb Daimler y Wilhelm Maybach">
+                </div>
+            </div>
+        </div>
+
+        <!-- MODELOS COMUNES -->
+        <h3>Modelos Comunes</h3>
+        <p>
+            Las motocicletas comunes, también conocidas como de Calle (Street) o Estándar, son el pilar del motociclismo diario. Están diseñadas para ofrecer un equilibrio óptimo entre comodidad, fiabilidad y versatilidad, caracterizándose por una posición de conducción
+            erguida ideal para el tráfico urbano y los viajes de media distancia. Ejemplos clásicos incluyen la icónica Harley-Davidson Sportster (desde 1957) y la legendaria Honda CB750 (1971), mientras que modelos modernos y populares como la Yamaha
+            YZF-R3 (2015), la Honda CB190R y la Bajaj Pulsar NS200 demuestran su evolución en el segmento de uso accesible y eficiente.
+        </p>
+        <div class="image-gallery">
+            <img src="imagenes/ns200.jpg" alt="Bajaj Pulsar NS200">
+            <img src="imagenes/YamahaR3.jpg" alt="Yamaha YZF-R3">
+        </div>
+
+        <!-- MOTOCICLETAS DEPORTIVAS -->
+        <h3>Motocicletas Deportivas</h3>
+        <p>
+            Las deportivas se enfocan en la velocidad y el rendimiento. Modelos icónicos son la Ducati 916 (1994), la Kawasaki Ninja ZX-10R (2004) y la BMW S1000RR (2009). Estas motos tienen motores potentes, aerodinámica avanzada y suspensiones deportivas, ideales
+            para pistas o carreteras rápidas.
+        </p>
+        <div class="image-gallery">
+            <img src="imagenes/Yamaha R1M.jpg" alt="Yamaha R1M">
+            <img src="imagenes/s1000rr.jpg" alt="BMW S1000RR">
+        </div>
+
+        <!-- MOTOCICLETAS ELÉCTRICAS -->
+        <h3>Motocicletas Eléctricas</h3>
+        <p>
+            Las motocicletas eléctricas representan el futuro sostenible. La primera fue la Ogden Electric Motor Car Company en 1897, pero modernas incluyen la Zero S (desde 2007), la Harley-Davidson LiveWire (2019) y la Energica Ego (2013). Ofrecen cero emisiones,
+            bajo mantenimiento y aceleración instantánea, con baterías de litio-ion.
+        </p>
+        <div class="image-gallery">
+            <img src="imagenes/ELECTRICA 1.jpg" alt="Motocicleta eléctrica moderna">
+            <img src="imagenes/ELECTRICA2.jpg" alt="Motocicleta eléctrica">
+        </div>
+
+        <!-- MOTOCICLETAS DE COMPETICIÓN -->
+        <h3>Motocicletas de Competición</h3>
+        <p>
+            En competición, destacan en MotoGP, Superbike y motocross. Ejemplos son la Honda RC213V (usada por Marc Márquez), la Yamaha YZR-M1 y la KTM RC16. Estas motos tienen motores de alto rendimiento, chasis ligeros y tecnología avanzada para carreras profesionales.
+        </p>
+        <div class="image-gallery">
+            <img src="imagenes/MOTOGP1.jpg" alt="MotoGP carrera">
+            <img src="imagenes/MotoGP2.jpg" alt="Motocicleta MotoGP">
+        </div>
+
+        <!-- LÍNEA DE TIEMPO -->
+        <div class="timeline-section">
+            <h3>Línea de Tiempo</h3>
+            <ul class="timeline">
+                <li><strong>1885</strong> - Gottlieb Daimler inventa la primera motocicleta, el Daimler Reitwagen.</li>
+                <li><strong>1903</strong> - Harley-Davidson produce su primera motocicleta comercial.</li>
+                <li><strong>1920s</strong> - Auge de las motos en Europa y EE.UU., con modelos como la Indian Scout.</li>
+                <li><strong>1950s</strong> - Introducción de motores de cuatro tiempos; Honda revoluciona el mercado con la CB750.</li>
+                <li><strong>1970s</strong> - Era de las deportivas; nacimiento de MotoGP en 1949, pero expansión en los 70s.</li>
+                <li><strong>1990s</strong> - Avances en electrónicas y aerodinámica; Ducati gana popularidad en competición.</li>
+                <li><strong>2000s</strong> - Crecimiento de las eléctricas; Zero Motorcycles lanza su primera moto en 2007.</li>
+                <li><strong>2010s-2020s</strong> - Integración de IA y sostenibilidad; Harley-Davidson LiveWire en 2019; MotoGP con motos híbridas.</li>
+            </ul>
+        </div>
+    </section>
+
+    <footer>
+        Mundo Biker
+    </footer>
+
+</body>
+
+</html>
